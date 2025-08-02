@@ -47,10 +47,13 @@ def process_image(img_path:str,subfolder:str,ImageProcessor):
     cuts_coordinates = ImageProcessor.find_potential_cuts(img=img_gray_cleared)
     final_cuts = ImageProcessor.find_final_cuts(img_gray_cleared,cuts_coordinates)
     cropped_imgs = ImageProcessor.crop_image(img_gray_cleared,final_cuts)
-    image_counter = 0
+    image_counter = 1
 
     for image in cropped_imgs:
-        image_name_path = f"line_{image_counter}.png"
+        if image_counter < 10: 
+            image_name_path = f"line_0{image_counter}.png"
+        else:
+            image_name_path = f"line_{image_counter}.png"
         ImageProcessor.save_output_image(f"{subfolder}",image,image_name_path)
         image_counter += 1
 

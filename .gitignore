@@ -1,2 +1,5 @@
 /samples
 /saved_output
+/static
+mapped_pages_data.json
+/__pycache__
