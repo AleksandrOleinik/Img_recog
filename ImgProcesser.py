@@ -106,11 +106,16 @@ class ImgProcesser():
         cuts = []
         range_of_cut = []
 
-        for pos in range(0,len(potential_cuts)-1):
+        for pos in range(0,len(potential_cuts)-1):#-1#change here
 
             curr_cut = potential_cuts[pos]
-            next_cut = potential_cuts[pos+1]
+            
             padding = 0
+
+            if pos == len(potential_cuts):
+                next_cut = potential_cuts[pos] + 1
+            else:
+                next_cut = potential_cuts[pos+1]
 
             if next_cut[1] - curr_cut[1] < std_dif_positions:
                 range_of_cut.append(curr_cut[1]+padding)

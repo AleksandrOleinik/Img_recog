@@ -158,7 +158,7 @@ class  Mapper():
 
                 #check if new page can be assigned
                 if next_page_name:
-                    self.set_new_processing_page()
+                    self.set_new_processing_page(next_page_name)
                     self.clear_static()
                     self.move_page_to_static(os.path.join(self.SUBFOLDERS_PATH,next_page_name))
 

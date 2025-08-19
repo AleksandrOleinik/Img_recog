@@ -6,8 +6,17 @@ import matplotlib.pyplot as plt
 import numpy as np
 import cv2
 
+from tensorflow.keras.layers import Layer
 
-class Model:
+class SqueezeLayer(Layer):
+    def __init__(self, axis, **kwargs):
+        super().__init__(**kwargs)
+        self.axis = axis
+
+    def call(self, inputs):
+        return tf.squeeze(inputs, axis=self.axis)
+
+class CnnModel:
 
     def adjust_image_height(image:np.ndarray,target_height:int):
 
@@ -20,23 +29,13 @@ class Model:
         resized_image = cv2.resize(image,(new_width,target_height),interpolation=cv2.INTER_LINEAR)
 
         return resized_image
-    
 
-    def convolution_layer():
-        conv_layer = tf.keras.layers.Conv2D(
-            filters=64,
-            kernel_size = (3,3),
-            strides=(1,1),
-            padding='valid',
-            activation='relu',
-            kernel_initializer='glorot_uniform'
-                )
     
     def get_cnn_model(input_shape=(32,None,1)):
         inputs = tf.keras.Input(shape = input_shape)
 
         x = layers.Conv2D(64,kernel_size=3,padding='same')(inputs)
-        x = layers.Batchnormalization()(x)
+        x = layers.BatchNormalization()(x)
         x = layers.ReLU()(x)
         x = layers.MaxPooling2D(pool_size = (2,2))(x)
 
@@ -62,6 +61,6 @@ class Model:
         x = layers.Conv2D(512, kernel_size=(2, 1), padding='valid')(x)  # H = 1
         x = layers.ReLU()(x)  # shape: [B, 1, W', 512]
 
-        x = tf.squeeze(x, axis=1)
+        x = SqueezeLayer(axis=1)(x)  
 
         return models.Model(inputs, x, name="CNN_Model")
