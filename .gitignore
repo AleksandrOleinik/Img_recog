@@ -3,3 +3,5 @@
 /static
 mapped_pages_data.json
 /__pycache__
+best_ocr_model.weights.h5
+final_ocr_model.weights.h5
